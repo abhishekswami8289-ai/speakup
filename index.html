@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1420">
+<meta name="description" content="SPEAKUP 90: daily English speaking practice. Speak every day. Improve every day.">
+<title>SPEAKUP 90</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0d1420;--surface:#151e2c;--surface2:#1c2738;--line:#273448;--text:#e6edf5;--muted:#93a1b5;
+  --accent:#2dd4bf;--accent-ink:#04201c;--warn:#f5b454;--danger:#f2777a;--ok:#5fd28f;
+  --r:16px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f3f5f8;--surface:#ffffff;--surface2:#eef2f6;--line:#d8dfe8;--text:#132033;--muted:#5b6b80;
+  --accent:#0f8f80;--accent-ink:#ffffff;--warn:#a96500;--danger:#c0393d;--ok:#1d8a4c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px;z-index:99}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{flex:1;margin:0;font-size:1.05rem;letter-spacing:.08em;font-weight:800}
+.brand span{color:var(--accent)}
+.iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.3rem;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px;outline:none;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.offline{background:var(--warn);color:#1b1200;text-align:center;font-size:.85rem;padding:6px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;color:var(--muted);text-decoration:none;font-size:.72rem;border-radius:12px}
+.bottomnav a span{font-size:1.2rem;line-height:1}
+.bottomnav a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+h2{font-size:1.4rem;margin:.2rem 0 .6rem;line-height:1.25}
+h3{font-size:1.02rem;margin:1.1rem 0 .5rem}
+p{margin:.4rem 0}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.card.hero{background:linear-gradient(145deg,var(--surface2),var(--surface));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.kicker{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 50%,var(--line))}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.iconbtn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.btn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface2);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.pill.acc{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+ul.clean{padding-left:1.1rem;margin:.3rem 0}ul.clean li{margin:.3rem 0}
+.list a.item,.list .item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--surface);margin:8px 0}
+.daynum{min-width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);font-weight:800;font-variant-numeric:tabular-nums}
+.daynum.done{background:var(--accent);color:var(--accent-ink)}
+.item .grow{flex:1;min-width:0}.item .grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vocab{border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;background:var(--surface2);border-radius:0 10px 10px 0}
+.progressbar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],textarea,select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent)}
+.rating{display:flex;gap:6px}
+.rating label{flex:1;margin:0}
+.rating input{position:absolute;opacity:0}
+.rating span{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.rating input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.rating input:focus-visible+span{outline:3px solid var(--accent)}
+.studio{text-align:center}
+.timer{font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin:8px 0}
+.recbtn{width:112px;height:112px;border-radius:50%;border:6px solid color-mix(in srgb,var(--danger) 40%,transparent);background:var(--danger);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;margin:10px auto;display:grid;place-items:center}
+.recbtn.recording{animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--danger) 50%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.level{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.level i{display:block;height:100%;width:0;background:var(--ok)}
+audio{width:100%;margin:8px 0}
+.alert{border-radius:12px;padding:12px;margin:10px 0;border:1px solid}
+.alert.err{border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.alert.info{border-color:var(--line);background:var(--surface2)}
+.alert.warn{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.chart{width:100%;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);max-width:min(560px,92vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.feedback h2{font-size:1.05rem;margin-top:1rem;color:var(--accent)}
+.feedback{white-space:normal}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{white-space:nowrap}
+.badge{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface2);margin:6px 0}
+.badge.locked{opacity:.45}
+.cert{text-align:center;border:2px solid var(--accent);border-radius:20px;padding:28px 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn" id="backBtn" aria-label="Go back" hidden>‹</button>
+  <h1 class="brand" id="pageTitle">SPEAKUP <span>90</span></h1>
+  <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button>
+</header>
+<div id="offlineBar" class="offline" role="status" hidden>You are offline. Topics, recording and progress still work.</div>
+<main id="main" tabindex="-1"></main>
+<nav class="bottomnav" aria-label="Main">
+  <a href="#/home" data-nav="home"><span aria-hidden="true">⌂</span>Home</a>
+  <a href="#/topics" data-nav="topics"><span aria-hidden="true">☰</span>Topics</a>
+  <a href="#/practice" data-nav="practice"><span aria-hidden="true">●</span>Practice</a>
+  <a href="#/coach" data-nav="coach"><span aria-hidden="true">✦</span>Coach</a>
+  <a href="#/progress" data-nav="progress"><span aria-hidden="true">▲</span>Progress</a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<script>
+/* SPEAKUP 90 curriculum. Days 1-30 included. To add more days later, append
+   entries to TOPICS in the same format; the app picks them up automatically.
+   Vocab format: "word|pronunciation|meaning|example sentence" */
+const STAGES = [
+  { from: 1, to: 15, name: 'Stage 1 · Speaking about yourself',
+    structure: ['Open with one clear sentence on the topic', 'Give 2–3 main points', 'Add one real example or small story', 'Close with a feeling or a future plan'],
+    transitions: ['First of all,', 'Apart from that,', 'Another thing is that', 'For example,', 'Because of this,', 'To sum up,'] },
+  { from: 16, to: 30, name: 'Stage 2 · Explaining, describing, opinions',
+    structure: ['Introduce the topic in your own words', 'Explain or describe with 2–3 points', 'Give a reason and a real example for each', 'Mention another side if relevant', 'Conclude with your view'],
+    transitions: ['To begin with,', 'On top of that,', 'However,', 'For instance,', 'As a result,', 'In my opinion,', 'All things considered,'] },
+  { from: 31, to: 90, name: 'Later stages (coming soon)', structure: [], transitions: [] }
+];
+
+const T = (title, difficulty, objective, points, openers, vocab, followups, challenge) =>
+  ({ title, difficulty, objective, points, openers, vocab, followups, challenge });
+
+const TOPICS = [
+T('Introduce yourself','Beginner','Give a clear, natural self-introduction without reciting a script.',
+ ['Your name and where you are from','What you study or do now','Two hobbies and why you enjoy them','One strength with a real example','What you want to become and why'],
+ ['Hello, my name is … and I come from …','Let me tell you a little about myself.','I am currently studying … at …'],
+ ['background|BACK-ground|where you come from and your experiences|My background is in science.','ambition|am-BI-shun|a strong wish to achieve something|My ambition is to serve the nation.','currently|KUR-ent-lee|at this time|I am currently in class twelve.','passionate|PASH-uh-nut|having very strong interest|I am passionate about cricket.','disciplined|DIS-uh-plind|able to follow rules and routines|I try to stay disciplined with my studies.'],
+ ['What is one thing people usually do not know about you?','Why did you choose your current studies?','How would your friends describe you?'],
+ 'Speak for 90 seconds without looking at any notes.'),
+T('My family','Beginner','Describe your family members and relationships clearly.',
+ ['Who is in your family','What each person does','How you spend time together','Values your family taught you','One family memory'],
+ ['I come from a … family of … members.','My family is the most important part of my life.','There are … people in my family.'],
+ ['nuclear family|NOO-klee-er|parents and children living together|We are a nuclear family of four.','joint family|JOYNT|many generations living together|I grew up in a joint family.','supportive|suh-POR-tiv|giving help and encouragement|My parents are very supportive.','value|VAL-yoo|a belief about what is important|Honesty is a value my father taught me.','bond|BOND|a close connection|I share a strong bond with my sister.'],
+ ['Who in your family are you closest to, and why?','What responsibility do you have at home?','How has your family shaped your character?'],
+ 'Use the words "supportive" and "value" naturally in your answer.'),
+T('My hometown','Beginner','Describe a place with specific details.',
+ ['Name and location of your hometown','What it is known for','Your favourite places there','Problems the town faces','What you would change'],
+ ['I was born and brought up in …','My hometown, …, is located in …','If you visit my town, the first thing you will notice is …'],
+ ['located|loh-KAY-tid|placed in a certain position|My town is located near the river.','famous for|FAY-mus|well known because of|Our town is famous for its sweets.','peaceful|PEES-ful|quiet and calm|Evenings in my village are peaceful.','developing|dih-VEL-uh-ping|growing and improving|It is a developing town.','landmark|LAND-mark|an easily recognised place|The old fort is our main landmark.'],
+ ['What do you miss when you are away from home?','How has your town changed in the last five years?','Would you like to live there in the future?'],
+ 'Describe one place in your town so clearly that a listener could imagine it.'),
+T('My daily routine','Beginner','Use simple present tense correctly to describe habits.',
+ ['When you wake up and what you do first','Your study or work hours','Exercise or sports','Evening activities','How you could improve your routine'],
+ ['My day usually starts at …','I follow a fairly fixed routine.','On a normal weekday, I …'],
+ ['usually|YOO-zhoo-uh-lee|most of the time|I usually wake up at six.','schedule|SKEJ-ool|a plan of times for activities|I keep a study schedule.','productive|pruh-DUK-tiv|achieving a lot|Mornings are my most productive time.','unwind|un-WYND|relax after work|I unwind by listening to music.','consistent|kun-SIS-tent|doing something the same way regularly|I am trying to be consistent with exercise.'],
+ ['Which part of your day do you enjoy most?','How is your Sunday different?','What habit would you like to add?'],
+ 'Use time words (then, after that, later, finally) at least four times.'),
+T('My favourite subject','Beginner','Explain a preference with reasons.',
+ ['Which subject and since when','Why you like it','A teacher or lesson you remember','How it helps in real life','How you study it'],
+ ['My favourite subject has always been …','I have liked … since I was in class …','There are a few reasons why I enjoy …'],
+ ['fascinating|FAS-uh-nay-ting|extremely interesting|Physics is fascinating to me.','concept|KON-sept|an idea|I enjoy learning new concepts.','practical|PRAK-ti-kul|useful in real life|Maths is very practical.','curious|KYOOR-ee-us|wanting to know more|Science makes me curious.','grasp|GRASP|understand|I grasp topics faster with diagrams.'],
+ ['Which subject do you find most difficult?','How could your favourite subject be taught better?','Would you choose a career related to it?'],
+ 'Give three different reasons, each with an example.'),
+T('My best friend','Beginner','Describe a person: appearance, character and relationship.',
+ ['How and when you met','What your friend looks like','Their personality','Things you do together','Why the friendship matters'],
+ ['I would like to talk about my best friend, …','We have known each other since …','The person I trust most outside my family is …'],
+ ['trustworthy|TRUST-wur-thee|someone you can rely on|My friend is completely trustworthy.','cheerful|CHEER-ful|happy and positive|He is always cheerful.','understanding|un-der-STAN-ding|kind and patient with others|She is very understanding.','loyal|LOY-ul|always supporting someone|A loyal friend stays in hard times.','get along|get uh-LONG|have a friendly relationship|We get along very well.'],
+ ['Have you ever had a disagreement with your friend?','What makes a good friend?','How do you help each other?'],
+ 'Tell one short story that shows your friend\'s character.'),
+T('A person who inspires me','Beginner','Explain admiration using real reasons, not general praise.',
+ ['Who the person is','What they did or achieved','Qualities you admire','How they changed your thinking','What you have learned from them'],
+ ['The person who inspires me the most is …','I have always admired …','One person I look up to is …'],
+ ['inspire|in-SPYRE|make someone want to do something good|Her story inspires me to work hard.','admire|ad-MYRE|respect and like|I admire his honesty.','determination|di-tur-mi-NAY-shun|refusing to give up|She showed great determination.','humble|HUM-bul|not proud|Despite success, he stays humble.','role model|ROLE MOD-ul|a person others copy|My uncle is my role model.'],
+ ['What quality of this person would you like to develop?','Do they have any weaknesses?','How can you follow their example this year?'],
+ 'Avoid the word "very" completely. Use stronger words instead.'),
+T('My hobbies','Beginner','Talk about interests with detail and enthusiasm.',
+ ['Your main hobbies','When and how you started','What you need for them','What you learn from them','How much time you give them'],
+ ['In my free time, I love to …','One of my favourite hobbies is …','I got into … when I was …'],
+ ['leisure|LEZH-er|free time|I read in my leisure time.','pastime|PAS-tyme|an enjoyable activity|Chess is my favourite pastime.','skill|SKIL|ability to do something well|Drawing improved my skill of observation.','relaxing|ri-LAK-sing|making you calm|Gardening is relaxing.','improve|im-PROOV|become better|My hobby helps me improve focus.'],
+ ['Is there a hobby you want to try?','Can a hobby become a career?','Do you prefer indoor or outdoor activities?'],
+ 'Explain one hobby to someone who has never tried it.'),
+T('My school or college','Beginner','Describe an institution and your experience there.',
+ ['Name and location','Facilities and atmosphere','Teachers and classmates','Activities you joined','What you would improve'],
+ ['I study at … in …','My school has played a big role in my life.','Let me describe the place where I spend most of my day.'],
+ ['campus|KAM-pus|the land and buildings of a school|Our campus is green.','facility|fuh-SIL-i-tee|a building or service for a purpose|The library is the best facility.','extracurricular|ek-struh-kuh-RIK-yuh-ler|activities outside regular classes|I join extracurricular activities.','atmosphere|AT-mus-feer|the feeling of a place|The atmosphere is friendly.','encourage|in-KUR-ij|give support|Teachers encourage us to ask questions.'],
+ ['What is one change your school needs?','Which teacher influenced you most?','What did you learn outside the classroom?'],
+ 'Mention one good point and one weak point fairly.'),
+T('My biggest dream','Beginner','Talk about the future using will, want to, and plan to.',
+ ['What your dream is','When the dream started','Why it matters to you','Steps you are taking now','Challenges you expect'],
+ ['My biggest dream is to …','Since childhood, I have wanted to …','I hope that one day I will …'],
+ ['goal|GOHL|something you want to achieve|My goal is to clear the NDA exam.','achieve|uh-CHEEV|succeed in reaching|I will achieve it with hard work.','dedicated|DED-i-kay-tid|giving full effort|I am dedicated to my training.','obstacle|OB-stuh-kul|something that blocks progress|Fear is my biggest obstacle.','motivate|MOH-ti-vayt|give a reason to act|My father motivates me.'],
+ ['What will you do if your first plan does not work?','What are you doing this week toward your dream?','Who supports your dream?'],
+ 'Name three concrete steps you are taking, not just wishes.'),
+T('A memorable day','Beginner','Tell a story using past tense in a clear order.',
+ ['When and where it happened','Who was there','What happened step by step','How you felt','Why you still remember it'],
+ ['I still clearly remember the day when …','One day I will never forget is …','It was a … morning when …'],
+ ['memorable|MEM-er-uh-bul|worth remembering|It was a memorable trip.','unexpected|un-ik-SPEK-tid|surprising|We got unexpected news.','thrilled|THRILD|very excited|I was thrilled with the result.','eventually|i-VEN-choo-uh-lee|in the end|Eventually, we reached home.','cherish|CHER-ish|value something deeply|I cherish that memory.'],
+ ['Would you change anything about that day?','What did that day teach you?','Do you have photos or reminders of it?'],
+ 'Keep every verb in the past tense; listen back and count mistakes.'),
+T('My goals for this year','Beginner','Speak about plans with clear reasons and steps.',
+ ['Two or three goals','Why each goal matters','Your plan for each','How you will measure progress','What could stop you'],
+ ['This year, I have set myself … goals.','By the end of this year, I want to …','My first goal is …'],
+ ['target|TAR-git|a result you aim for|My target is 90 percent.','plan|PLAN|a set of steps|I have a weekly plan.','measure|MEZH-er|check the size or amount|I measure progress every Sunday.','realistic|ree-uh-LIS-tik|possible to do|My goals are realistic.','commit|kuh-MIT|promise to do|I commit to one hour daily.'],
+ ['Which goal is hardest?','What did you achieve last year?','How do you stay on track?'],
+ 'Use "by + time" (by March, by December) at least three times.'),
+T('My strengths and weaknesses','Beginner','Talk honestly about yourself with examples.',
+ ['Two real strengths','An example for each','One real weakness','What you are doing about it','How others see you'],
+ ['I believe one of my main strengths is …','If I am honest, one weakness I have is …','People often tell me that I am …'],
+ ['strength|STRENGTH|a good quality|Patience is my strength.','weakness|WEEK-nis|a quality that needs improvement|My weakness is public speaking.','honest|ON-ist|truthful|I want to be honest about my faults.','work on|WURK on|try to improve|I am working on my time management.','feedback|FEED-bak|comments to help improvement|I ask my teacher for feedback.'],
+ ['How did you discover this weakness?','Has a strength ever caused a problem?','What progress have you made?'],
+ 'Give a true example, never an invented one. Truth sounds confident.'),
+T('My favourite festival','Beginner','Describe a tradition and its meaning.',
+ ['Name of the festival and when it comes','How it is celebrated','Food, clothes and customs','What it means to you','How celebrations are changing'],
+ ['The festival I enjoy most is …','In my family, … is celebrated with great joy.','Every year in …, we celebrate …'],
+ ['celebrate|SEL-uh-brayt|do something special for an occasion|We celebrate Diwali with lights.','tradition|truh-DISH-un|a custom passed down|It is a family tradition.','decorate|DEK-uh-rayt|make beautiful|We decorate the house.','gathering|GATH-er-ing|a meeting of people|There is a big family gathering.','significance|sig-NIF-i-kuns|importance or meaning|The festival has religious significance.'],
+ ['How can festivals be eco-friendly?','What is your favourite memory of this festival?','How do other communities celebrate?'],
+ 'Explain the festival to a foreign visitor who knows nothing about it.'),
+T('A food I love','Beginner','Describe taste, process and culture using sense words.',
+ ['Name of the dish','How it looks, smells and tastes','How it is made, in simple steps','When you eat it','Healthy or unhealthy?'],
+ ['If I had to choose one dish, it would be …','Nothing makes me happier than a plate of …','In my home, … is a special dish.'],
+ ['delicious|di-LISH-us|very tasty|Mother\'s dal is delicious.','spicy|SPY-see|having a strong hot taste|I like spicy food.','ingredient|in-GREE-dee-unt|an item used to cook|Rice is the main ingredient.','aroma|uh-ROH-muh|a pleasant smell|The aroma filled the kitchen.','nutritious|noo-TRISH-us|good for health|Sprouts are nutritious.'],
+ ['Can you cook it yourself?','Do you prefer home food or restaurant food?','What food do you dislike, and why?'],
+ 'Use at least four sense words (taste, smell, look, texture).'),
+T('How to make tea (explain a process)','Beginner','Explain a process using sequence words and imperatives.',
+ ['What you need','Steps in order','Common mistakes','Variations people like','Why you like this drink or process'],
+ ['Making a good cup of tea is simple if you follow these steps.','First, you need …','Let me explain how I make tea at home.'],
+ ['boil|BOYL|heat a liquid until it bubbles|Boil the water first.','add|AD|put in|Add sugar to taste.','stir|STUR|mix with a spoon|Stir it gently.','strain|STRAYN|separate liquid from solids|Strain the tea into a cup.','simmer|SIM-er|cook gently just below boiling|Let the milk simmer.'],
+ ['What other process can you explain this way?','How would you explain it to a child?','What is the most important step?'],
+ 'Explain any other process you know (cleaning a bike, packing a bag) with the same structure.'),
+T('Describing a person you know','Beginner','Use adjectives for appearance and personality.',
+ ['Who the person is','Appearance','Personality','Habits or way of speaking','How you feel about them'],
+ ['I would like to describe my …','The first thing you notice about … is …','… is someone everyone in my area knows.'],
+ ['tall|TAWL|above average height|He is tall and thin.','well-built|wel-BILT|strong and broad|My coach is well-built.','calm|KAHM|not easily upset|She stays calm under pressure.','talkative|TAW-kuh-tiv|likes to talk a lot|My cousin is talkative.','generous|JEN-er-us|happy to give|Our neighbour is generous.'],
+ ['What do you have in common with this person?','How would they describe you?','Have your feelings about them changed?'],
+ 'Use at least eight different adjectives without repeating any.'),
+T('Describing a place you visited','Beginner','Describe a location and an experience together.',
+ ['Where and when you went','Who you went with','What you saw','What you did there','Would you go again?'],
+ ['Last year, I visited …','One of the best places I have been to is …','I want to tell you about my trip to …'],
+ ['scenic|SEE-nik|having beautiful natural views|The road was scenic.','crowded|KROW-did|full of people|The market was crowded.','historic|his-TOR-ik|important in history|We saw a historic temple.','breathtaking|BRETH-tay-king|extremely beautiful|The view was breathtaking.','journey|JUR-nee|travelling from one place to another|The journey took six hours.'],
+ ['What would you tell someone planning to go there?','What surprised you?','Where would you like to go next?'],
+ 'Describe the place so a listener can "see" it, using left, right, behind and in front of.'),
+T('A story from my childhood','Beginner','Narrate with a beginning, middle and end.',
+ ['Your age and setting','The situation','What went wrong or happened','How it ended','What you learned'],
+ ['When I was about … years old, …','This happened when I was a small child.','I remember a funny incident from my childhood.'],
+ ['incident|IN-si-dent|an event|It was a funny incident.','naughty|NAW-tee|badly behaved (for children)|I was very naughty.','scold|SKOHLD|speak angrily to correct someone|My mother scolded me.','realise|REE-uh-lyze|understand suddenly|Later I realised my mistake.','lesson|LES-un|something learned from experience|It taught me a lesson.'],
+ ['How do your parents remember this story?','Would you behave differently now?','What is a happy childhood memory?'],
+ 'Pause for effect once at the most exciting moment of your story.'),
+T('A good habit and a bad habit','Beginner','Compare two things and give reasons.',
+ ['One good habit you have','How it helps you','One bad habit you have','Its effect on you','Your plan to change it'],
+ ['Like everyone, I have both good and bad habits.','A habit that has really helped me is …','One habit I am trying to break is …'],
+ ['habit|HAB-it|something you do regularly|Reading daily is a good habit.','break a habit|BRAYK|stop doing something regularly|I want to break the habit of late nights.','benefit|BEN-uh-fit|a helpful result|Exercise has many benefits.','harmful|HARM-ful|causing damage|Too much screen time is harmful.','replace|ri-PLAYS|put something in place of another|I replaced phone use with walking.'],
+ ['How long does it take to build a habit?','Who helped you build a good habit?','What habit would you advise a friend to start?'],
+ 'Use "whereas" or "on the other hand" to compare the two habits.'),
+T('Why reading is important','Intermediate','Give a simple opinion supported by reasons.',
+ ['What you read and how often','Benefits of reading','Books vs phone reading','A book that influenced you','How to build a reading habit'],
+ ['In my opinion, reading is one of the most valuable habits.','I believe reading can change a person\'s thinking.','Many people say they have no time to read, but …'],
+ ['knowledge|NOL-ij|information and understanding|Reading increases knowledge.','imagination|i-maj-i-NAY-shun|ability to create pictures in the mind|Stories build imagination.','vocabulary|voh-KAB-yuh-ler-ee|words a person knows|My vocabulary grew through novels.','perspective|per-SPEK-tiv|a way of seeing things|Books give new perspectives.','concentration|kon-sun-TRAY-shun|focusing attention|Reading improves concentration.'],
+ ['Do you prefer fiction or non-fiction?','Are e-books as good as paper books?','What book would you recommend, and why?'],
+ 'Support each reason with one specific example from your own life.'),
+T('Health is wealth','Intermediate','Explain a common saying with your own examples.',
+ ['Meaning of the saying','Physical health habits','Mental health','Food choices','What you do to stay healthy'],
+ ['There is an old saying, "Health is wealth," and I strongly agree with it.','What is the use of money if we are not healthy?','Let me explain why health matters more than anything.'],
+ ['fitness|FIT-nis|being physically healthy|Fitness requires daily effort.','balanced diet|BAL-unst DY-ut|food with all needed nutrients|A balanced diet keeps us strong.','stress|STRES|mental pressure|Exams cause stress.','immunity|i-MYOO-ni-tee|ability to fight disease|Good sleep improves immunity.','lifestyle|LYFE-styl|the way a person lives|An active lifestyle is important.'],
+ ['Why do young people ignore health?','Is mental health discussed enough in India?','What one change would improve your health?'],
+ 'Include one cause-and-effect sentence: "If we …, we will …"'),
+T('Managing time well','Intermediate','Give practical advice with examples.',
+ ['Why time management matters','Common time wasters','Methods you use (lists, schedules)','A time you managed time badly','Advice for students'],
+ ['Time is the one thing we can never get back.','Managing time well is a skill, not a talent.','I used to waste a lot of time until …'],
+ ['prioritise|pry-OR-i-tyze|decide what is most important|I prioritise difficult subjects.','procrastinate|proh-KRAS-ti-nayt|delay doing something|I used to procrastinate.','deadline|DED-lyne|the last time to finish something|I always meet deadlines.','distraction|dis-TRAK-shun|something that takes attention away|My phone is a big distraction.','efficient|i-FISH-unt|working well without waste|I am more efficient in the morning.'],
+ ['What is your biggest time waster?','Is planning every minute a good idea?','How do you balance study and rest?'],
+ 'Give three tips, each starting with a different verb ("Make…", "Avoid…", "Start…").'),
+T('Mobile phones: useful or harmful?','Intermediate','Present both sides and then your own opinion.',
+ ['Advantages of mobile phones','Disadvantages','How students use phones','Your own phone habits','Your balanced conclusion'],
+ ['Mobile phones have become a part of our lives, but are they helping us?','There are two sides to this question.','I think mobile phones are useful only if …'],
+ ['convenient|kun-VEE-nee-unt|easy and useful|Phones make payments convenient.','addictive|uh-DIK-tiv|hard to stop using|Games can be addictive.','access|AK-ses|the ability to get or use|Phones give access to knowledge.','screen time|SKREEN tyme|time spent on screens|I limit my screen time.','moderation|mod-uh-RAY-shun|avoiding too much|Use phones in moderation.'],
+ ['Should schools ban phones?','At what age should children get phones?','How many hours do you use your phone daily?'],
+ 'Use "However," and "On the other hand," to switch sides clearly.'),
+T('My opinion on homework','Intermediate','State and defend a simple opinion.',
+ ['Your opinion in one sentence','Reason one with example','Reason two with example','What people on the other side say','Your suggestion'],
+ ['Personally, I feel that homework …','There is a lot of debate about homework, and my view is …','I partly agree that homework is useful, but …'],
+ ['practise|PRAK-tis|repeat to improve|Homework helps us practise.','burden|BUR-dun|a heavy load|Too much homework is a burden.','revise|ri-VYZE|study again|Homework helps me revise.','independent|in-di-PEN-dunt|able to work alone|It makes students independent.','balance|BAL-uns|the right amount of each|We need a balance of study and play.'],
+ ['How much homework is reasonable?','Should homework be creative instead of written?','Do teachers know how much time homework takes?'],
+ 'Repeat your main opinion in different words at the end.'),
+T('A difficult situation I faced','Intermediate','Tell a true story showing problem-solving.',
+ ['The situation and the problem','What you thought and felt','What action you took','The result','What you would do differently'],
+ ['A situation that tested me was when …','I faced a tough situation last year.','Let me share an experience that taught me to stay calm.'],
+ ['challenge|CHAL-inj|a difficult task|It was a real challenge.','panic|PAN-ik|sudden fear|I did not panic.','solution|suh-LOO-shun|a way to solve a problem|We found a solution quickly.','responsibility|ri-spon-suh-BIL-i-tee|a duty to deal with something|I took responsibility.','outcome|OWT-kum|the result|The outcome was positive.'],
+ ['Did anyone help you?','How did this change you?','What would you advise someone in the same situation?'],
+ 'Use the STAR order: Situation, Task, Action, Result.'),
+T('Explaining a game or sport','Intermediate','Explain rules clearly to a beginner.',
+ ['Name of the game and number of players','The aim of the game','Basic rules','Equipment needed','Why you enjoy it'],
+ ['Let me explain how … is played.','… is a game played between two teams of …','If you have never played …, here is what you need to know.'],
+ ['opponent|uh-POH-nunt|the person or team you play against|We defeated our opponent.','score|SKOR|get points|He scored a goal.','referee|ref-uh-REE|official who controls a match|The referee gave a warning.','teamwork|TEEM-wurk|working together|Football needs teamwork.','tactics|TAK-tiks|planned methods to win|Our coach changed tactics.'],
+ ['What qualities does this game build?','Is it popular in India? Why?','Do you prefer playing or watching?'],
+ 'Explain so clearly that a person could start playing after listening.'),
+T('City life vs village life','Intermediate','Compare two lifestyles fairly.',
+ ['Advantages of city life','Disadvantages of city life','Advantages of village life','Disadvantages of village life','Where you prefer to live and why'],
+ ['Both city and village life have their own charm.','Having lived in a …, I can compare the two.','If I had to choose between the city and a village, …'],
+ ['opportunity|op-er-TOO-ni-tee|a chance to do something|Cities offer more job opportunities.','pollution|puh-LOO-shun|harmful substances in air or water|Cities face air pollution.','fresh|FRESH|clean and new|Villages have fresh air.','facilities|fuh-SIL-i-teez|services like hospitals|Villages lack facilities.','pace of life|PAYS|how fast life moves|The pace of city life is fast.'],
+ ['How can villages get better facilities?','Why do people move to cities?','Will you return to a village one day?'],
+ 'Use comparatives: faster, cleaner, more expensive, less crowded.'),
+T('Speak on a topic in 60 seconds: "Rain"','Intermediate','Speak spontaneously with very little preparation.',
+ ['What rain means to you','A memory connected with rain','Rain and farmers','Problems rain causes','One feeling or thought to end'],
+ ['Rain always reminds me of …','When I think of rain, the first picture in my mind is …','Rain is a blessing, but it can also …'],
+ ['monsoon|mon-SOON|the rainy season|The monsoon arrives in June.','drizzle|DRIZ-ul|light rain|It was only a drizzle.','downpour|DOWN-por|heavy rain|We were caught in a downpour.','flood|FLUD|too much water covering land|Floods damage homes.','refreshing|ri-FRESH-ing|making you feel fresh|The first rain is refreshing.'],
+ ['What is your favourite season?','How does rain affect your daily life?','How can cities handle heavy rain better?'],
+ 'Take only 30 seconds to prepare, then speak without stopping for at least 60 seconds.'),
+T('Review: My 30-day journey','Intermediate','Reflect honestly on progress and plan what is next.',
+ ['How you felt on Day 1','What has become easier','What is still difficult','The topic you enjoyed most','Your goal for the next 30 days'],
+ ['Thirty days ago, I could hardly …','Looking back at the last month, …','When I started this challenge, I felt …'],
+ ['progress|PROG-res|movement toward improvement|I have made real progress.','reflect|ri-FLEKT|think carefully about something|I reflected on my mistakes.','confidence|KON-fi-dens|belief in yourself|My confidence has grown.','hesitation|hez-i-TAY-shun|pausing because of doubt|My hesitation has reduced.','milestone|MYLE-stohn|an important stage|Thirty days is a milestone.'],
+ ['What advice would you give someone starting Day 1?','Which habit helped you most?','What is your one priority now?'],
+ 'Before recording, listen to your Day 1 recording. Then speak about the difference you hear.')
+];
+
+function topicFor(day) {
+  const t = TOPICS[day - 1];
+  if (!t) return null;
+  const stage = STAGES.find(s => day >= s.from && day <= s.to);
+  const targetSec = day <= 10 ? 90 : day <= 20 ? 120 : 150;
+  return { day, ...t, stage: stage.name, structure: stage.structure, transitions: stage.transitions,
+    targetSec, vocab: t.vocab.map(v => { const [word, pron, meaning, example] = v.split('|'); return { word, pron, meaning, example }; }) };
+}
+
+const SSB_QUESTIONS = {
+  'Self-introduction': ['Tell me about yourself.','Describe your family background.','Walk me through a normal day in your life.'],
+  'Personal & education': ['Which subjects do you like and dislike, and why?','How was your last exam result? Were you satisfied?','Who are your friends and what do you do together?'],
+  'Motivation': ['Why do you want to join the armed forces?','What will you do if you are not recommended?','Which service do you prefer, and why?'],
+  'Leadership & responsibility': ['Describe a time you led a group.','Tell me about a responsibility you handled at home.','What does a good leader do when the team disagrees?'],
+  'Teamwork': ['Describe a time you worked in a team.','What do you do when a teammate is not contributing?','Have you ever helped a team win something?'],
+  'Decision-making': ['Tell me about a difficult decision you made.','A friend asks you to help him cheat. What will you do?','You see an accident on your way to an exam. What do you do?'],
+  'Social awareness': ['What is a problem in your area and how can it be solved?','What news did you read this week?','What should young people do for the country?'],
+  'Spontaneous': ['Speak for one minute on "a pencil".','Describe the room you are sitting in.','If you had one day as district collector, what would you do?']
+};
+
+const DEBATE_STATEMENTS = ['Students should not be allowed phones in school.','Online classes are as good as classroom teaching.','Sports should be compulsory in every school.','Social media does more harm than good.','Every young Indian should do one year of national service.','Exams are the best way to judge students.','Cities should ban private cars on Sundays.','Hard work is more important than talent.'];
+
+const IMPROMPTU_TOPICS = ['A key','The colour blue','A bus journey','Your shoes','Silence','A mirror','The best advice you received','A door','Your favourite time of day','A queue','Mistakes','An umbrella','The night sky','A gift','Your village market','A clock','Courage','Water','A letter','A tree near your home'];
+</script>
+<script>
+'use strict';
+/* ============ Utilities ============ */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const main = $('#main');
+const DAYS = TOPICS.length;
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const dateKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const niceDate = iso => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const CATS = ['clarity', 'fluency', 'grammar', 'pronunciation', 'vocabulary', 'confidence', 'structure'];
+const KIND_LABEL = { day: 'Daily topic', random: 'Random topic', oneminute: 'One-minute speech', impromptu: 'Impromptu', debate: 'Debate', ssb: 'SSB practice' };
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+function modal(html, buttons) {
+  return new Promise(res => {
+    const d = $('#modal');
+    $('#modalBody').innerHTML = html + '<div class="row" style="margin-top:16px">' + buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${esc(b.label)}</button>`).join('') + '</div>';
+    $$('#modalBody [data-i]').forEach(b => b.onclick = () => { d.close(); res(buttons[+b.dataset.i].value); });
+    d.oncancel = () => res(undefined); // Back/Esc key; 'close' fires async and could hit the next dialog
+    d.onclose = null;
+    d.showModal();
+  });
+}
+const confirmBox = (msg, ok = 'Yes', danger = false) => modal(`<p>${msg}</p>`, [{ label: 'Cancel', value: false }, { label: ok, value: true, cls: danger ? 'danger' : 'primary' }]);
+
+/* ============ Settings (localStorage) ============ */
+const DEFAULTS = { onboarded: false, walkthroughDone: false, theme: 'dark', dailyMinutes: 15, targetMode: 'auto', targetSec: 120, prepSec: 60, usePrep: true, difficulty: 'normal', autoEvaluate: true, reminderOn: false, reminderTime: '19:00', lastNotified: '' };
+let S = { ...DEFAULTS };
+try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('su_settings') || '{}') }; } catch (e) { }
+function saveSettings() { try { localStorage.setItem('su_settings', JSON.stringify(S)); } catch (e) { toast('Could not save settings (storage blocked).'); } }
+function applyTheme() { document.documentElement.dataset.theme = S.theme; $('meta[name=theme-color]').content = S.theme === 'light' ? '#f3f5f8' : '#0d1420'; }
+applyTheme();
+
+/* ============ IndexedDB (recordings + audio) ============ */
+let dbp;
+function db() {
+  if (!dbp) dbp = new Promise((res, rej) => {
+    if (!('indexedDB' in window)) return rej(new Error('This browser does not support IndexedDB storage.'));
+    const r = indexedDB.open('speakup', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('recs', { keyPath: 'id' }); r.result.createObjectStore('audio', { keyPath: 'id' }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  return dbp;
+}
+async function tx(store, mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction(store, mode); const s = t.objectStore(store); let out;
+    const r = fn(s); if (r) r.onsuccess = () => out = r.result;
+    t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Storage aborted (device may be full).'));
+  });
+}
+const DB = {
+  all: () => tx('recs', 'readonly', s => s.getAll()).then(a => (a || []).sort((x, y) => x.date.localeCompare(y.date))),
+  get: id => tx('recs', 'readonly', s => s.get(id)),
+  put: rec => tx('recs', 'readwrite', s => s.put(rec)),
+  audio: id => tx('audio', 'readonly', s => s.get(id)),
+  putAudio: (id, blob) => tx('audio', 'readwrite', s => s.put({ id, blob })),
+  del: async id => { await tx('recs', 'readwrite', s => s.delete(id)); await tx('audio', 'readwrite', s => s.delete(id)); },
+  clear: async () => { await tx('recs', 'readwrite', s => s.clear()); await tx('audio', 'readwrite', s => s.clear()); }
+};
+
+/* ============ Derived progress (only from real saved data) ============ */
+async function stats() {
+  const recs = await DB.all();
+  const evaluated = recs.filter(r => r.eval);
+  const done = new Set(evaluated.filter(r => r.kind === 'day').map(r => r.day));
+  const days = [...new Set(evaluated.map(r => r.dateKey))].sort();
+  let longest = 0, run = 0, prev = null;
+  for (const k of days) { const d = new Date(k); run = prev && (d - prev) / 864e5 === 1 ? run + 1 : 1; longest = Math.max(longest, run); prev = d; }
+  let current = 0; const set = new Set(days); const c = new Date();
+  if (!set.has(dateKey(c))) c.setDate(c.getDate() - 1);
+  while (set.has(dateKey(c))) { current++; c.setDate(c.getDate() - 1); }
+  const nextDay = Array.from({ length: DAYS }, (_, i) => i + 1).find(d => !done.has(d)) || null;
+  return { recs, evaluated, done, current, longest, nextDay, practisedToday: set.has(dateKey()),
+    minutes: recs.reduce((a, r) => a + (r.duration || 0), 0) / 60,
+    avgScore: evaluated.length ? avg(evaluated.map(r => avg(CATS.map(k => r.eval.ratings[k])))) : null };
+}
+function targetFor(base) {
+  if (S.targetMode === 'fixed') return S.targetSec;
+  return Math.max(60, base + (S.difficulty === 'easier' ? -30 : S.difficulty === 'harder' ? 60 : 0));
+}
+
+/* ============ Router ============ */
+let cleanup = null;
+const routes = {};
+async function router() {
+  if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
+  if (!S.onboarded) return onboarding();
+  const [, name = 'home', ...args] = (location.hash || '#/home').split('/');
+  const nav = { home: 'home', topics: 'topics', day: 'topics', practice: 'practice', record: 'practice', ssb: 'practice', recordings: 'practice', rec: 'practice', evaluate: 'practice', coach: 'coach', progress: 'progress', certificate: 'progress' }[name];
+  $$('.bottomnav a').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
+  $('#backBtn').hidden = ['home', 'topics', 'practice', 'coach', 'progress'].includes(name);
+  $('.bottomnav').hidden = false;
+  try { await (routes[name] || routes.home)(...args.map(decodeURIComponent)); }
+  catch (e) { console.error(e); main.innerHTML = `<div class="alert err"><b>Something went wrong.</b><br>${esc(e.message)}</div><a class="btn" href="#/home">Go home</a>`; }
+  main.focus({ preventScroll: true }); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', router);
+$('#backBtn').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/home');
+$('#settingsBtn').onclick = () => location.hash = '#/settings';
+
+/* ============ Onboarding ============ */
+function onboarding() {
+  $('.bottomnav').hidden = true; $('#backBtn').hidden = true;
+  const steps = [
+    `<p class="kicker">Welcome</p><h2>Speak every day.<br>Improve every day.</h2><p>SPEAKUP 90 helps you become a confident English speaker through short daily speaking practice. No memorised speeches: you learn to speak naturally.</p><p class="muted small">This version includes Days 1–30. More days will be added later.</p>`,
+    `<p class="kicker">How a day works</p><h2>One day = one topic</h2><ul class="clean"><li><b>Read</b> the topic, talking points and useful words.</li><li><b>Prepare</b> for a minute. Write a few keywords, not sentences.</li><li><b>Record</b> yourself speaking for 1½–3 minutes.</li><li><b>Listen</b> to your recording.</li><li><b>Rate</b> yourself honestly and note one thing to improve.</li><li><b>Get feedback</b> (optional) from the AI coach.</li></ul>`,
+    `<p class="kicker">Privacy</p><h2>Your voice stays on your phone</h2><p>Recordings, ratings and notes are saved only in this browser on this device. Nothing is uploaded automatically.</p><p>AI feedback is optional. It only sends <b>text</b>, and only after you tick a consent box each time.</p><p class="muted small">Tip: use Settings → Backup now and then, because clearing Chrome's site data deletes recordings.</p>`,
+    `<p class="kicker">Your plan</p><h2>Set your daily goal</h2><label for="obMin">Daily practice time</label><select id="obMin"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select><label for="obDiff">Speaking length</label><select id="obDiff"><option value="easier">Shorter (I am a beginner)</option><option value="normal" selected>Recommended</option><option value="harder">Longer (push me)</option></select><p class="muted small">You can change these any time in Settings.</p>`
+  ];
+  let i = 0;
+  const draw = () => {
+    main.innerHTML = `<div class="card hero">${steps[i]}</div><div class="progressbar" aria-hidden="true"><i style="width:${(i + 1) / steps.length * 100}%"></i></div><div class="row" style="margin-top:16px">${i ? '<button class="btn" id="obBack">Back</button>' : ''}<button class="btn primary" id="obNext">${i === steps.length - 1 ? 'Start Day 1' : 'Next'}</button></div>`;
+    $('#obNext').onclick = () => {
+      if (i < steps.length - 1) { i++; return draw(); }
+      S.dailyMinutes = +$('#obMin').value; S.difficulty = $('#obDiff').value; S.onboarded = true; saveSettings();
+      location.hash = '#/home'; router();
+    };
+    if (i) $('#obBack').onclick = () => { i--; draw(); };
+  };
+  draw();
+}
+
+/* ============ Home ============ */
+const WEEKLY = ['Use one new vocabulary word in every recording this week.', 'Record without looking at your notes at least three times.', 'Cut down on "um" and "like": listen back and count them.', 'Speak 30 seconds longer than your target on two days.', 'Ask a family member to listen to one recording and give one comment.', 'Repeat your weakest topic from last week.'];
+routes.home = async () => {
+  const st = await stats();
+  const t = st.nextDay ? topicFor(st.nextDay) : null;
+  const week = Math.floor(Date.now() / (7 * 864e5));
+  const last = st.recs[st.recs.length - 1];
+  main.innerHTML = `
+  ${!S.walkthroughDone ? `<div class="card" id="walk"><p class="kicker">Quick tour</p><p><b>Start here:</b> tap <b>Start today's topic</b>. Read the guide, then record. <b>Practice</b> has extra modes and SSB questions. <b>Coach</b> gives feedback on what you said. <b>Progress</b> shows your real history. ⚙ is Settings, backup and privacy.</p><button class="btn" id="walkOk">Got it</button></div>` : ''}
+  ${t ? `<section class="card hero" aria-labelledby="todayH">
+    <p class="kicker">${st.practisedToday ? 'Practised today ✓ · Next topic' : "Today's topic"} · Day ${t.day}</p>
+    <h2 id="todayH">${esc(t.title)}</h2>
+    <p class="muted">${esc(t.objective)}</p>
+    <div class="row small muted"><span class="pill acc">${t.difficulty}</span><span class="pill">Target ${fmt(targetFor(t.targetSec))}</span></div>
+    <div class="row" style="margin-top:14px"><a class="btn primary" href="#/day/${t.day}">Start today's topic</a></div>
+  </section>` : `<section class="card hero"><p class="kicker">All ${DAYS} days complete</p><h2>Brilliant work.</h2><p>You finished every available topic. Repeat weak topics, try Practice modes, or view your certificate.</p><a class="btn primary" href="#/certificate">View certificate</a></section>`}
+  ${S.reminderOn && !st.practisedToday && new Date().toTimeString().slice(0, 5) >= S.reminderTime ? `<div class="alert warn">Reminder: you have not practised today yet. ${S.dailyMinutes} minutes is enough.</div>` : ''}
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Progress</b><span class="muted small">${st.done.size} of ${DAYS} days</span></div>
+    <div class="progressbar" style="margin:10px 0"><i style="width:${st.done.size / DAYS * 100}%"></i></div>
+    <div class="grid2"><div class="stat"><b>${st.current}</b><span>day streak</span></div><div class="stat"><b>${st.minutes.toFixed(1)}</b><span>minutes spoken</span></div></div></div>
+  <div class="card"><p class="kicker">Weekly challenge</p><p>${WEEKLY[week % WEEKLY.length]}</p></div>
+  ${last ? `<div class="card"><p class="kicker">Last recording</p><p><b>${esc(last.title)}</b><br><span class="muted small">${niceDate(last.date)} · ${fmt(last.duration)}${last.eval ? '' : ' · not rated yet'}</span></p><div class="row"><a class="btn" href="#/rec/${last.id}">Open</a>${!last.eval ? `<a class="btn primary" href="#/evaluate/${last.id}">Rate it</a>` : ''}</div></div>` : ''}`;
+  const w = $('#walkOk'); if (w) w.onclick = () => { S.walkthroughDone = true; saveSettings(); $('#walk').remove(); };
+};
+
+/* ============ Topics ============ */
+routes.topics = async (filter = 'all') => {
+  const st = await stats();
+  const count = d => st.recs.filter(r => r.kind === 'day' && r.day === d).length;
+  let html = `<h2>Topic library</h2><p class="muted small">${DAYS} topics available offline. Days 31–90 will be added in the next update.</p>
+  <div class="tabs" role="tablist">${['all', 'pending', 'done'].map(f => `<a class="btn ${f === filter ? 'primary' : ''}" role="tab" aria-selected="${f === filter}" href="#/topics/${f}">${f[0].toUpperCase() + f.slice(1)}</a>`).join('')}</div><div class="list">`;
+  let stage = '';
+  for (let d = 1; d <= DAYS; d++) {
+    const t = topicFor(d), done = st.done.has(d);
+    if ((filter === 'done' && !done) || (filter === 'pending' && done)) continue;
+    if (t.stage !== stage) { stage = t.stage; html += `<h3>${esc(stage)}</h3>`; }
+    const n = count(d);
+    html += `<a class="item" href="#/day/${d}"><span class="daynum ${done ? 'done' : ''}" aria-label="Day ${d}${done ? ', completed' : ''}">${d}</span><span class="grow"><b>${esc(t.title)}</b><span class="muted small">${t.difficulty} · ${n} attempt${n === 1 ? '' : 's'}</span></span>›</a>`;
+  }
+  main.innerHTML = html + '</div>';
+};
+
+/* ============ Day detail ============ */
+let session = null; // what the recording studio should record
+routes.day = async d => {
+  d = +d; const t = topicFor(d);
+  if (!t) { main.innerHTML = `<div class="alert info">Day ${d} is not available yet. This version includes Days 1–${DAYS}.</div><a class="btn" href="#/topics">Back to topics</a>`; return; }
+  const prev = (await DB.all()).filter(r => r.kind === 'day' && r.day === d);
+  main.innerHTML = `
+  <p class="kicker">Day ${d} · ${esc(t.stage)}</p><h2>${esc(t.title)}</h2>
+  <div class="row small"><span class="pill acc">${t.difficulty}</span><span class="pill">Target ${fmt(targetFor(t.targetSec))}</span>${prev.length ? `<span class="pill ok">${prev.length} attempt(s)</span>` : ''}</div>
+  <div class="card"><b>Objective</b><p>${esc(t.objective)}</p></div>
+  <div class="card"><h3>What to speak about</h3><ul class="clean">${t.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>How to start (pick one, then continue in your own words)</h3><ul class="clean">${t.openers.map(p => `<li>“${esc(p)}”</li>`).join('')}</ul></div>
+  <div class="card"><h3>Suggested structure</h3><ol class="clean">${t.structure.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+    <h3>Linking phrases</h3><p>${t.transitions.map(x => `<span class="pill">${esc(x)}</span>`).join(' ')}</p></div>
+  <div class="card"><h3>Useful vocabulary</h3>${t.vocab.map(v => `<div class="vocab"><b>${esc(v.word)}</b> <span class="muted small">/${esc(v.pron)}/ (capitals = stress)</span><br>${esc(v.meaning)}<br><i class="muted">“${esc(v.example)}”</i></div>`).join('')}</div>
+  <div class="card"><h3>How to end</h3><p>Finish by summing up in one sentence and adding a feeling, a lesson or a future plan. For example: <i>“So, that is why … matters to me, and I hope to …”</i> Use your own words.</p></div>
+  <div class="card"><h3>Today's challenge</h3><p>${esc(t.challenge)}</p></div>
+  <div class="card"><h3>Follow-up questions (answer them in a second recording)</h3><ul class="clean">${t.followups.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="alert info small">Do not write a full speech. Note 4–6 keywords and speak freely. Mistakes are part of learning.</div>
+  <button class="btn primary block" id="go">Prepare &amp; record</button>`;
+  $('#go').onclick = () => { session = { kind: 'day', day: d, title: `Day ${d}: ${t.title}`, prompt: t.points.join(' • '), target: targetFor(t.targetSec), prep: S.usePrep ? S.prepSec : 0 }; location.hash = '#/record'; };
+};
+
+/* ============ Practice hub ============ */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+routes.practice = async () => {
+  const st = await stats();
+  main.innerHTML = `<h2>Practice</h2>
+  <a class="card item" style="display:block;text-decoration:none;color:inherit" href="#/recordings"><b>🎧 My recordings</b><p class="muted small">${st.recs.length} saved · listen, compare Day 1 with later days</p></a>
+  <div class="card"><b>📅 Daily topic</b><p class="muted small">Your guided topic for today.</p><a class="btn primary" href="#/day/${st.nextDay || 1}">Open Day ${st.nextDay || 1}</a></div>
+  <div class="card"><b>🎲 Random topic</b><p class="muted small">Any topic from Days 1–${DAYS}, 60 seconds to prepare.</p><button class="btn" data-mode="random">Start</button></div>
+  <div class="card"><b>⏱ One-minute speech</b><p class="muted small">15 seconds to prepare, then speak non-stop for 1 minute.</p><button class="btn" data-mode="oneminute">Start</button></div>
+  <div class="card"><b>⚡ Impromptu</b><p class="muted small">An unexpected topic, 10 seconds to prepare, speak for 2 minutes.</p><button class="btn" data-mode="impromptu">Start</button></div>
+  <div class="card"><b>⚖ Debate</b><p class="muted small">Agree or disagree with a statement and defend your view.</p><button class="btn" data-mode="debate">Start</button></div>
+  <div class="card"><b>🎖 SSB interview practice</b><p class="muted small">Personal interview style questions. Honest answers only.</p><a class="btn" href="#/ssb">Open</a></div>`;
+  $$('[data-mode]').forEach(b => b.onclick = async () => {
+    const m = b.dataset.mode;
+    if (m === 'random') { const d = 1 + Math.floor(Math.random() * DAYS), t = topicFor(d); session = { kind: 'random', day: d, title: t.title, prompt: t.points.join(' • '), target: targetFor(t.targetSec), prep: 60 }; }
+    if (m === 'oneminute') { const x = pick(IMPROMPTU_TOPICS); session = { kind: 'oneminute', title: x, prompt: 'Speak continuously. If you get stuck, describe, give an example or tell a memory.', target: 60, prep: 15 }; }
+    if (m === 'impromptu') { const x = pick(IMPROMPTU_TOPICS); session = { kind: 'impromptu', title: x, prompt: 'Opening line → two ideas → one example → a closing thought.', target: 120, prep: 10 }; }
+    if (m === 'debate') {
+      const x = pick(DEBATE_STATEMENTS);
+      const side = await modal(`<p class="kicker">Debate</p><h2>“${esc(x)}”</h2><p>Which side will you take?</p>`, [{ label: 'Agree', value: 'for' }, { label: 'Disagree', value: 'against' }]);
+      if (!side) return;
+      session = { kind: 'debate', title: `${side === 'for' ? 'For' : 'Against'}: ${x}`, prompt: 'State your position → 2–3 reasons with examples → answer one point from the other side → conclude.', target: 120, prep: 60 };
+    }
+    location.hash = '#/record';
+  });
+};
+
+routes.ssb = () => {
+  main.innerHTML = `<h2>SSB communication practice</h2>
+  <div class="alert info small">In an SSB interview, honesty and clarity matter more than impressive words. Use <b>true</b> examples from your life. Never invent achievements: officers can tell, and a small real example is stronger than a big fake one.</div>
+  ${Object.entries(SSB_QUESTIONS).map(([cat, qs]) => `<h3>${esc(cat)}</h3><div class="list">${qs.map(q => `<button class="item btn" style="justify-content:flex-start;text-align:left;width:100%" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`).join('')}`;
+  $$('[data-q]').forEach(b => b.onclick = () => { session = { kind: 'ssb', title: b.dataset.q, prompt: 'Answer honestly. Point → real example → what you learned. Speak calmly and clearly.', target: 120, prep: 30 }; location.hash = '#/record'; });
+};
+
+/* ============ Recording studio ============ */
+function pickMime() {
+  const c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  return c.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+}
+routes.record = async () => {
+  if (!session) { const st = await stats(); const d = st.nextDay || 1, t = topicFor(d); session = { kind: 'day', day: d, title: `Day ${d}: ${t.title}`, prompt: t.points.join(' • '), target: targetFor(t.targetSec), prep: S.usePrep ? S.prepSec : 0 }; }
+  const ses = session;
+  const supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const prev = (await DB.all()).filter(r => ses.kind === 'day' ? r.kind === 'day' && r.day === ses.day : r.title === ses.title).reverse();
+  main.innerHTML = `
+  <p class="kicker">${KIND_LABEL[ses.kind]}</p><h2>${esc(ses.title)}</h2>
+  <p class="muted small">${esc(ses.prompt)}</p>
+  ${!supported ? `<div class="alert err"><b>Recording is not supported here.</b> Please open this app in Google Chrome on Android (version 80 or newer). Recording needs a secure https address.</div>` : ''}
+  <div class="card" id="prepCard" ${ses.prep ? '' : 'hidden'}><b>Preparation</b><p class="muted small">Write keywords only, not full sentences.</p>
+    <div class="timer" id="prepTimer" aria-live="off">${fmt(ses.prep)}</div>
+    <div class="row"><button class="btn" id="prepStart">Start prep timer</button><button class="btn" id="prepSkip">Skip</button></div></div>
+  <label for="notes">Keyword notes</label><textarea id="notes" placeholder="e.g. Ranchi · class 12 · cricket · discipline · NDA">${esc(ses.notes || '')}</textarea>
+  <div class="card studio">
+    <div class="small muted">Target: ${fmt(ses.target)} (aim for at least ${fmt(Math.min(ses.target, 120))})</div>
+    <div class="timer" id="recTimer" role="timer" aria-live="off">0:00</div>
+    <div class="progressbar"><i id="recBar" style="width:0"></i></div>
+    <div class="level" aria-hidden="true"><i id="lvl"></i></div>
+    <button class="recbtn" id="recBtn" ${supported ? '' : 'disabled'} aria-label="Start recording">REC</button>
+    <div class="row"><button class="btn" id="pauseBtn" hidden>Pause</button><button class="btn" id="stopBtn" hidden>Stop</button></div>
+    <div id="recMsg" role="alert"></div>
+    <div id="review" hidden><audio id="player" controls></audio>
+      <div class="row"><button class="btn" id="redo">Re-record</button><button class="btn primary" id="save">Save</button></div>
+      <button class="btn block danger" id="discard" style="margin-top:8px">Discard</button></div>
+  </div>
+  ${prev.length ? `<div class="card"><h3>Previous attempts (compare)</h3>${prev.slice(0, 3).map(r => `<div class="small muted">${niceDate(r.date)} · ${fmt(r.duration)}</div><audio controls preload="none" data-aid="${r.id}"></audio>`).join('')}</div>` : ''}`;
+  lazyAudio();
+  const notes = $('#notes'); notes.oninput = () => ses.notes = notes.value;
+
+  // Prep timer
+  let prepInt;
+  if (ses.prep) {
+    $('#prepStart').onclick = () => {
+      let left = ses.prep; $('#prepStart').disabled = true; clearInterval(prepInt);
+      prepInt = setInterval(() => { left--; $('#prepTimer').textContent = fmt(left); if (left <= 0) { clearInterval(prepInt); $('#prepTimer').textContent = 'Time to speak!'; navigator.vibrate && navigator.vibrate(200); } }, 1000);
+    };
+    $('#prepSkip').onclick = () => { clearInterval(prepInt); $('#prepCard').hidden = true; };
+  }
+
+  let stream, rec, chunks = [], blob = null, url = null, elapsed = 0, tick, startedAt = 0, ac, raf;
+  const msg = (h, cls = 'err') => $('#recMsg').innerHTML = h ? `<div class="alert ${cls}">${h}</div>` : '';
+  const showTime = () => { $('#recTimer').textContent = fmt(elapsed); $('#recBar').style.width = Math.min(100, elapsed / ses.target * 100) + '%'; };
+  const stopAll = () => { clearInterval(tick); clearInterval(prepInt); cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => { }); stream = null; ac = null; };
+  cleanup = () => { if (rec && rec.state !== 'inactive') { rec.onstop = null; rec.stop(); } stopAll(); if (url) URL.revokeObjectURL(url); };
+
+  async function start() {
+    msg('');
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) {
+      const n = e.name;
+      return msg(n === 'NotAllowedError' || n === 'SecurityError'
+        ? `<b>Microphone permission is blocked.</b><br>To fix: tap the 🔒 or ⓘ icon left of the address bar → <b>Permissions</b> (or Site settings) → <b>Microphone</b> → <b>Allow</b>. Then reload this page.`
+        : n === 'NotFoundError' ? '<b>No microphone found.</b> Check that your phone microphone is working and not used by another app (e.g. a call).'
+        : n === 'NotReadableError' ? '<b>The microphone is busy.</b> Close other apps using it (calls, voice recorder) and try again.'
+        : `<b>Could not start the microphone.</b> ${esc(e.message)}`);
+    }
+    // Level meter so the learner can see the mic is hearing them
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); const an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(an.fftSize);
+      const loop = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $('#lvl').style.width = Math.min(100, m / 64 * 100) + '%'; raf = requestAnimationFrame(loop); }; loop(); } catch (e) { }
+    const mime = pickMime();
+    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stopAll(); return msg('Recording format not supported by this browser.'); }
+    chunks = []; elapsed = 0; showTime();
+    rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+    rec.onstop = () => {
+      stopAll();
+      blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
+      $('#recBtn').classList.remove('recording'); $('#recBtn').textContent = 'REC'; $('#recBtn').hidden = true;
+      $('#pauseBtn').hidden = $('#stopBtn').hidden = true; $('#lvl').style.width = 0;
+      if (blob.size < 1000 || elapsed < 3) { blob = null; $('#recBtn').hidden = false; return msg('That recording was empty or shorter than 3 seconds. Please try again and speak close to the microphone.', 'warn'); }
+      url = URL.createObjectURL(blob); $('#player').src = url; $('#review').hidden = false;
+      if (elapsed < Math.min(ses.target, 60)) msg(`You spoke for ${fmt(elapsed)}. Your target was ${fmt(ses.target)}. You can still save it, or try again and speak longer.`, 'info');
+    };
+    rec.start(1000);
+    startedAt = Date.now();
+    tick = setInterval(() => { if (rec.state === 'recording') { elapsed += 0.25; if (Math.abs(elapsed - Math.round(elapsed)) < .01) showTime(); if (elapsed >= 600) rec.stop(); } }, 250);
+    $('#recBtn').classList.add('recording'); $('#recBtn').textContent = 'REC ●'; $('#recBtn').setAttribute('aria-label', 'Recording');
+    $('#stopBtn').hidden = false; $('#pauseBtn').hidden = !(typeof rec.pause === 'function');
+    $('#prepCard') && clearInterval(prepInt);
+  }
+  $('#recBtn').onclick = () => { if (!rec || rec.state === 'inactive') start(); };
+  $('#stopBtn').onclick = () => rec && rec.state !== 'inactive' && rec.stop();
+  $('#pauseBtn').onclick = () => {
+    if (rec.state === 'recording') { rec.pause(); $('#pauseBtn').textContent = 'Resume'; $('#recBtn').classList.remove('recording'); }
+    else if (rec.state === 'paused') { rec.resume(); $('#pauseBtn').textContent = 'Pause'; $('#recBtn').classList.add('recording'); }
+  };
+  const reset = () => { if (url) URL.revokeObjectURL(url); url = null; blob = null; rec = null; $('#review').hidden = true; $('#recBtn').hidden = false; elapsed = 0; showTime(); msg(''); };
+  $('#redo').onclick = async () => { if (await confirmBox('Discard this take and record again?', 'Re-record')) { reset(); start(); } };
+  $('#discard').onclick = async () => { if (await confirmBox('Discard this recording? It has not been saved.', 'Discard', true)) reset(); };
+  $('#save').onclick = async () => {
+    if (!blob) return;
+    $('#save').disabled = true;
+    const id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const r = { id, kind: ses.kind, day: ses.day || null, title: ses.title, date: new Date().toISOString(), dateKey: dateKey(), duration: Math.round(elapsed), mime: blob.type, size: blob.size, notes: ses.notes || '', target: ses.target };
+    try { await DB.putAudio(id, blob); await DB.put(r); }
+    catch (e) { $('#save').disabled = false; return msg(`<b>Could not save.</b> Your phone storage may be full. Free some space, or download the audio first. (${esc(e.message)})`); }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+    toast('Recording saved ✓'); session = null; URL.revokeObjectURL(url); url = null; blob = null;
+    location.hash = S.autoEvaluate ? '#/evaluate/' + id : '#/rec/' + id;
+  };
+};
+
+async function lazyAudio(root = main) {
+  for (const a of $$('audio[data-aid]', root)) {
+    try { const x = await DB.audio(a.dataset.aid); if (x) { const u = URL.createObjectURL(x.blob); a.src = u; } else a.replaceWith(Object.assign(document.createElement('p'), { className: 'muted small', textContent: 'Audio missing.' })); }
+    catch (e) { }
+  }
+}
+
+/* ============ Self-evaluation ============ */
+routes.evaluate = async id => {
+  const r = await DB.get(id); if (!r) { main.innerHTML = '<div class="alert err">Recording not found.</div>'; return; }
+  const e = r.eval || { ratings: {}, well: '', hesitate: '', grammar: '', words: '', improve: '' };
+  main.innerHTML = `<p class="kicker">Self-evaluation</p><h2>${esc(r.title)}</h2>
+  <p class="muted small">Listen once, then rate yourself honestly. 1 = needs a lot of work, 5 = excellent.</p>
+  <audio controls data-aid="${r.id}"></audio>
+  <form id="ev" novalidate>
+  ${CATS.map(k => `<fieldset style="border:0;padding:0;margin:14px 0"><legend><b>${k[0].toUpperCase() + k.slice(1)}</b></legend><div class="rating">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="${k}" value="${n}" ${e.ratings[k] === n ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`).join('')}
+  <label for="well">What went well?</label><textarea id="well">${esc(e.well)}</textarea>
+  <label for="hesitate">Where did you hesitate or find it difficult?</label><textarea id="hesitate">${esc(e.hesitate)}</textarea>
+  <label for="grammar">Grammar mistakes you noticed</label><textarea id="grammar">${esc(e.grammar)}</textarea>
+  <label for="words">Words that were difficult</label><textarea id="words">${esc(e.words)}</textarea>
+  <label for="improve">What will you improve next time? (required)</label><textarea id="improve" required>${esc(e.improve)}</textarea>
+  <div id="evErr" role="alert"></div>
+  <button class="btn primary block" type="submit" style="margin-top:14px">Save evaluation</button></form>`;
+  lazyAudio();
+  $('#ev').onsubmit = async ev => {
+    ev.preventDefault();
+    const ratings = {}; const missing = [];
+    for (const k of CATS) { const c = $(`input[name=${k}]:checked`); if (c) ratings[k] = +c.value; else missing.push(k); }
+    const improve = $('#improve').value.trim();
+    if (missing.length || !improve) { $('#evErr').innerHTML = `<div class="alert err">Please ${missing.length ? 'rate: ' + missing.join(', ') : ''}${missing.length && !improve ? ' and ' : ''}${!improve ? 'write one thing to improve' : ''}.</div>`; return; }
+    r.eval = { ratings, well: $('#well').value.trim(), hesitate: $('#hesitate').value.trim(), grammar: $('#grammar').value.trim(), words: $('#words').value.trim(), improve, at: new Date().toISOString() };
+    try { await DB.put(r); } catch (e) { $('#evErr').innerHTML = `<div class="alert err">Could not save: ${esc(e.message)}</div>`; return; }
+    const st = await stats();
+    main.innerHTML = `<div class="card hero"><p class="kicker">Saved ✓</p><h2>${r.kind === 'day' ? `Day ${r.day} complete` : 'Practice saved'}</h2><p>Your streak: <b>${st.current} day${st.current === 1 ? '' : 's'}</b>. Your focus next time: <i>${esc(improve)}</i></p></div>
+    <a class="btn primary block" href="#/coach/${r.id}">Get feedback on what I said</a>
+    <div class="row" style="margin-top:10px"><a class="btn" href="#/home">Home</a><a class="btn" href="#/rec/${r.id}">View recording</a></div>`;
+  };
+};
+
+/* ============ Recordings library ============ */
+routes.recordings = async () => {
+  const all = (await DB.all()).reverse();
+  const draw = () => {
+    const kind = $('#fKind').value, sort = $('#fSort').value, q = $('#fQ').value.toLowerCase();
+    let list = all.filter(r => (kind === 'all' || r.kind === kind) && (!q || r.title.toLowerCase().includes(q) || r.dateKey.includes(q)));
+    if (sort === 'old') list = list.slice().reverse();
+    if (sort === 'long') list = list.slice().sort((a, b) => b.duration - a.duration);
+    if (sort === 'day') list = list.slice().sort((a, b) => (a.day || 999) - (b.day || 999));
+    $('#recList').innerHTML = list.length ? list.map(r => `<a class="item" href="#/rec/${r.id}"><span class="daynum ${r.eval ? 'done' : ''}">${r.day || '•'}</span><span class="grow"><b>${esc(r.title)}</b><span class="muted small">${niceDate(r.date)} · ${fmt(r.duration)} · ${KIND_LABEL[r.kind]}${r.eval ? '' : ' · not rated'}${r.feedback ? ' · feedback ✓' : ''}</span></span>›</a>`).join('') : '<p class="muted">No recordings match.</p>';
+  };
+  // Milestone comparison: earliest attempt of Day 1, and latest of Day 10/20/30
+  const ms = [1, 10, 20, 30].map(d => { const a = all.filter(r => r.kind === 'day' && r.day === d); return a.length ? (d === 1 ? a[a.length - 1] : a[0]) : null; });
+  main.innerHTML = `<h2>My recordings</h2>
+  ${all.length ? `<div class="card"><h3>Hear your improvement</h3><p class="muted small">Day 1 vs Day 10, 20 and 30. Missing days appear once you record them.</p>
+   ${ms.map((r, i) => `<div class="small"><b>Day ${[1, 10, 20, 30][i]}</b>${r ? ` · ${niceDate(r.date)} · ${fmt(r.duration)}` : ' · not recorded yet'}</div>${r ? `<audio controls preload="none" data-aid="${r.id}"></audio>` : ''}`).join('')}</div>` : ''}
+  <div class="grid2"><div><label for="fKind">Type</label><select id="fKind"><option value="all">All</option>${Object.entries(KIND_LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+  <div><label for="fSort">Sort</label><select id="fSort"><option value="new">Newest</option><option value="old">Oldest</option><option value="long">Longest</option><option value="day">By day</option></select></div></div>
+  <label for="fQ">Search topic or date (YYYY-MM-DD)</label><input type="text" id="fQ" placeholder="e.g. family or 2026-11">
+  <div class="list" id="recList"></div>
+  ${!all.length ? '<div class="alert info">No recordings yet. Go to <a href="#/home">Home</a> and start today\'s topic.</div>' : ''}`;
+  ['fKind', 'fSort'].forEach(i => $('#' + i).onchange = draw); $('#fQ').oninput = draw;
+  draw(); lazyAudio();
+};
+
+routes.rec = async id => {
+  const r = await DB.get(id); if (!r) { main.innerHTML = '<div class="alert err">Recording not found (it may have been deleted).</div><a class="btn" href="#/recordings">My recordings</a>'; return; }
+  const others = (await DB.all()).filter(x => x.id !== r.id && (r.kind === 'day' ? x.kind === 'day' && x.day === r.day : x.title === r.title));
+  main.innerHTML = `<p class="kicker">${KIND_LABEL[r.kind]}</p><h2>${esc(r.title)}</h2>
+  <p class="muted small">${new Date(r.date).toLocaleString('en-IN')} · ${fmt(r.duration)} · ${(r.size / 1024).toFixed(0)} KB</p>
+  <audio controls data-aid="${r.id}"></audio>
+  <div class="row"><button class="btn" id="dl">Download</button><button class="btn danger" id="del">Delete</button></div>
+  <div class="card"><h3>Self-evaluation</h3>${r.eval ? `<div class="grid2">${CATS.map(k => `<div class="stat"><b>${r.eval.ratings[k]}/5</b><span>${k}</span></div>`).join('')}</div>
+   ${[['Went well', 'well'], ['Hesitated', 'hesitate'], ['Grammar noticed', 'grammar'], ['Difficult words', 'words'], ['Improve next', 'improve']].filter(([, k]) => r.eval[k]).map(([l, k]) => `<p><b>${l}:</b> ${esc(r.eval[k])}</p>`).join('')}
+   <a class="btn" href="#/evaluate/${r.id}">Edit evaluation</a>` : `<p class="muted">Not rated yet.</p><a class="btn primary" href="#/evaluate/${r.id}">Rate this recording</a>`}</div>
+  <div class="card"><h3>Feedback</h3>${r.feedback ? `<p class="small muted">${r.feedback.source === 'ai' ? 'AI coach (transcript-based, pronunciation not assessed)' : 'Pasted from an external AI / teacher'} · ${niceDate(r.feedback.at)}</p><div class="feedback">${renderMd(r.feedback.text)}</div>` : '<p class="muted">No feedback yet.</p>'}<a class="btn" href="#/coach/${r.id}">${r.feedback ? 'New feedback' : 'Get feedback'}</a></div>
+  <label for="rnotes">Notes</label><textarea id="rnotes">${esc(r.notes)}</textarea><button class="btn" id="saveNotes" style="margin-top:8px">Save notes</button>
+  ${others.length ? `<div class="card"><h3>Compare with other attempts</h3>${others.map(o => `<div class="small muted">${niceDate(o.date)} · ${fmt(o.duration)}${o.eval ? ' · avg ' + avg(CATS.map(k => o.eval.ratings[k])).toFixed(1) : ''}</div><audio controls preload="none" data-aid="${o.id}"></audio>`).join('')}</div>` : ''}`;
+  lazyAudio();
+  $('#dl').onclick = async () => { const a = await DB.audio(r.id); if (!a) return toast('Audio missing'); const ext = a.blob.type.includes('mp4') ? 'm4a' : a.blob.type.includes('ogg') ? 'ogg' : 'webm'; const link = document.createElement('a'); link.href = URL.createObjectURL(a.blob); link.download = `speakup-${r.dateKey}-${(r.day ? 'day' + r.day : r.kind)}.${ext}`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 5000); };
+  $('#del').onclick = async () => { if (await confirmBox('Delete this recording permanently? This cannot be undone.', 'Delete', true)) { await DB.del(r.id); toast('Deleted'); location.hash = '#/recordings'; } };
+  $('#saveNotes').onclick = async () => { r.notes = $('#rnotes').value; await DB.put(r); toast('Notes saved'); };
+};
+
+/* ============ Coach ============ */
+function renderMd(t) {
+  return esc(t).split('\n').map(l => {
+    if (/^#{1,3}\s/.test(l)) return `<h2>${l.replace(/^#+\s/, '')}</h2>`;
+    if (/^\s*[-*]\s/.test(l)) return `<li>${l.replace(/^\s*[-*]\s/, '')}</li>`;
+    if (/^\s*\d+\.\s/.test(l)) return `<li>${l.replace(/^\s*\d+\.\s/, '')}</li>`;
+    return l.trim() ? `<p>${l}</p>` : '';
+  }).join('').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+const FILLERS = ['um', 'uh', 'umm', 'hmm', 'like', 'basically', 'actually', 'you know', 'i mean', 'so', 'okay', 'right'];
+const STOP = new Set('i a an the and or but is are was were am to of in on at for with my me it that this be have has had do so very we you he she they them his her our your from as by not'.split(' '));
+function analyse(text, duration) {
+  const clean = text.toLowerCase().replace(/[^a-z'\s]/g, ' ');
+  const words = clean.split(/\s+/).filter(Boolean);
+  const fill = {}; FILLERS.forEach(f => { const n = (` ${clean.replace(/\s+/g, ' ')} `.match(new RegExp(` ${f} `, 'g')) || []).length; if (n) fill[f] = n; });
+  const freq = {}; words.filter(w => !STOP.has(w) && w.length > 2).forEach(w => freq[w] = (freq[w] || 0) + 1);
+  const rep = Object.entries(freq).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+  return { count: words.length, unique: new Set(words).size, fill, rep, wpm: duration ? Math.round(words.length / (duration / 60)) : null, avgLen: sentences.length > 1 ? Math.round(words.length / sentences.length) : null };
+}
+let aiStatus = null;
+async function getAI() { if (aiStatus) return aiStatus; try { const r = await fetch('api/status', { cache: 'no-store' }); aiStatus = r.ok && (r.headers.get('content-type')||'').includes('json') ? await r.json() : { aiEnabled: false }; } catch (e) { aiStatus = { aiEnabled: false, offline: true }; } return aiStatus; }
+
+routes.coach = async id => {
+  const recs = (await DB.all()).reverse();
+  let r = id ? recs.find(x => x.id === id) : null;
+  const ai = await getAI();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  main.innerHTML = `<h2>AI speaking coach</h2>
+  <div class="alert ${ai.aiEnabled ? 'info' : 'warn'} small">${ai.aiEnabled ? `<b>AI coach is active</b> (${esc(ai.provider)}). It reads your <b>transcript text</b> only. It does not hear audio, so it cannot judge pronunciation.` : `<b>AI coach is not connected</b>${ai.offline ? ' (you are offline or the server is not running)' : ' (no API key on the server)'}. You can still use <b>Manual mode</b>: copy a ready-made prompt into any AI chat app (Claude, ChatGPT, Gemini) and paste the answer back here.`}</div>
+  <label for="cRec">Recording</label><select id="cRec"><option value="">No recording (just text)</option>${recs.map(x => `<option value="${x.id}" ${r && r.id === x.id ? 'selected' : ''}>${esc(x.title)} · ${niceDate(x.date)}</option>`).join('')}</select>
+  <div id="cAudio"></div>
+  <label for="tr">Transcript: what you said</label>
+  <p class="muted small" style="margin-top:0">Type what you said while listening, or use dictation: tap Dictate and repeat your speech (or speak fresh). Keep "um", "uh" and repetitions in; they help the analysis.</p>
+  <textarea id="tr" style="min-height:160px" placeholder="Write or dictate what you said…">${esc(r?.transcript || '')}</textarea>
+  ${SR ? `<label class="check"><input type="checkbox" id="srOk"> I understand that Chrome dictation sends my voice to Google's speech service to turn it into text.</label><button class="btn" id="dict" style="margin-top:8px">🎙 Dictate</button>` : '<p class="muted small">Dictation is not supported in this browser; you can type instead, or use your keyboard\'s microphone button.</p>'}
+  <div class="row" style="margin-top:10px"><button class="btn" id="saveTr">Save transcript</button><button class="btn" id="anal">Instant check (on-device)</button></div>
+  <div id="analOut"></div>
+  <div class="card"><h3>${ai.aiEnabled ? 'Get AI feedback' : 'Manual mode'}</h3>
+  ${ai.aiEnabled ? `<label class="check"><input type="checkbox" id="consent"> I agree to send this transcript text (not my audio) to ${esc(ai.provider)} for feedback.</label><button class="btn primary block" id="askAI" style="margin-top:10px">Get feedback</button>` : ''}
+  <p class="muted small">${ai.aiEnabled ? 'Or use manual mode:' : 'Step 1: copy the prompt. Step 2: paste it into an AI chat app. Step 3: paste the answer below and save.'}</p>
+  <button class="btn block" id="copyP">Copy prompt for an AI chat app</button>
+  <label for="paste">Paste feedback here</label><textarea id="paste" placeholder="Paste the AI or teacher feedback…"></textarea>
+  <button class="btn block" id="savePaste" style="margin-top:8px">Save feedback to recording</button></div>
+  <div id="fbOut"></div>`;
+  const setAudio = async () => { $('#cAudio').innerHTML = r ? `<audio controls data-aid="${r.id}"></audio>` : ''; lazyAudio($('#cAudio')); };
+  setAudio();
+  $('#cRec').onchange = () => { r = recs.find(x => x.id === $('#cRec').value) || null; $('#tr').value = r?.transcript || ''; setAudio(); };
+  const topic = () => r ? r.title : 'General speaking practice';
+  const text = () => $('#tr').value.trim();
+  $('#saveTr').onclick = async () => { if (!r) return toast('Choose a recording first'); r.transcript = text(); await DB.put(r); toast('Transcript saved'); };
+  $('#anal').onclick = () => {
+    const t = text(); if (t.split(/\s+/).length < 10) return $('#analOut').innerHTML = '<div class="alert warn">Write at least 10 words first.</div>';
+    const a = analyse(t, r?.duration);
+    $('#analOut').innerHTML = `<div class="card"><h3>Instant check</h3><p class="muted small">Calculated on your phone from the text only. It counts words; it does not judge meaning.</p>
+    <div class="grid2"><div class="stat"><b>${a.count}</b><span>words</span></div><div class="stat"><b>${a.unique}</b><span>different words</span></div>
+    ${a.wpm ? `<div class="stat"><b>${a.wpm}</b><span>words / minute${a.wpm < 90 ? ' (slow: aim for 110–150)' : a.wpm > 170 ? ' (fast: slow down)' : ' (good pace)'}</span></div>` : ''}
+    ${a.avgLen ? `<div class="stat"><b>${a.avgLen}</b><span>words / sentence</span></div>` : ''}</div>
+    <p><b>Filler words:</b> ${Object.keys(a.fill).length ? Object.entries(a.fill).map(([w, n]) => `“${w}” ×${n}`).join(', ') : 'none found (note: “so”, “like” and “right” can be normal words too)'}</p>
+    <p><b>Most repeated words:</b> ${a.rep.length ? a.rep.map(([w, n]) => `${w} ×${n}`).join(', ') + '. Try a synonym for one of these next time.' : 'no word used 3+ times. Good variety.'}</p></div>`;
+  };
+  if (SR) {
+    let sr = null;
+    $('#dict').onclick = () => {
+      if (sr) { sr.stop(); return; }
+      if (!$('#srOk').checked) return toast('Please tick the dictation consent box first');
+      sr = new SR(); sr.lang = 'en-IN'; sr.continuous = true; sr.interimResults = false;
+      const base = $('#tr').value;
+      let finalText = '';
+      sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' '; $('#tr').value = (base ? base + ' ' : '') + finalText.trim(); };
+      sr.onerror = e => toast(e.error === 'not-allowed' ? 'Microphone permission blocked for dictation' : e.error === 'network' ? 'Dictation needs internet' : 'Dictation error: ' + e.error);
+      sr.onend = () => { sr = null; $('#dict').textContent = '🎙 Dictate'; };
+      try { sr.start(); $('#dict').textContent = '■ Stop dictation'; } catch (e) { sr = null; toast('Could not start dictation'); }
+    };
+    cleanup = () => sr && sr.abort();
+  }
+  const buildPrompt = () => `You are my honest English speaking coach. I am an Indian student practising spontaneous speaking (and preparing for SSB interviews).
+Below is a transcript of what I said. You cannot hear my audio, so do NOT comment on pronunciation. Only point out mistakes that really appear in the text. No fake praise and no made-up scores. Ignore missing punctuation.
+
+Please give:
+1. An honest overall assessment
+2. Corrected sentences (original → corrected, with a short reason)
+3. Better vocabulary alternatives
+4. Fluency and structure: filler words, repetition, incomplete sentences, introduction/body/conclusion, relevance
+5. 2–3 specific practice exercises
+6. A short natural improved version (for reference, not to memorise)
+7. Three follow-up questions
+8. ONE priority for my next recording
+
+Topic: ${topic()}
+${r ? `Speaking time: ${fmt(r.duration)}\n` : ''}Transcript:
+"""${text()}"""`;
+  $('#copyP').onclick = async () => {
+    if (text().split(/\s+/).length < 15) return toast('Add a transcript of at least 15 words first');
+    try { await navigator.clipboard.writeText(buildPrompt()); toast('Prompt copied. Paste it into your AI app.'); }
+    catch (e) { await modal(`<p>Copy this text manually (long-press → Select all → Copy):</p><textarea style="min-height:200px" readonly>${esc(buildPrompt())}</textarea>`, [{ label: 'Done', value: 1, cls: 'primary' }]); }
+  };
+  $('#savePaste').onclick = async () => {
+    const f = $('#paste').value.trim(); if (f.length < 20) return toast('Paste the feedback first');
+    if (!r) return toast('Choose a recording to attach it to');
+    r.feedback = { text: f, source: 'manual', at: new Date().toISOString() }; r.transcript = text() || r.transcript; await DB.put(r); toast('Feedback saved'); location.hash = '#/rec/' + r.id;
+  };
+  if (ai.aiEnabled) $('#askAI').onclick = async () => {
+    const t = text();
+    if (t.split(/\s+/).length < 15) return $('#fbOut').innerHTML = '<div class="alert warn">Please add a transcript of at least 15 words.</div>';
+    if (!$('#consent').checked) return $('#fbOut').innerHTML = '<div class="alert warn">Please tick the consent box. Nothing is sent without it.</div>';
+    if (!navigator.onLine) return $('#fbOut').innerHTML = '<div class="alert err">You are offline. Connect to the internet or use manual mode later.</div>';
+    const b = $('#askAI'); b.disabled = true; b.textContent = 'Getting feedback…';
+    try {
+      const res = await fetch('/api/coach', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ topic: topic(), transcript: t, consent: true }) });
+      const j = await res.json(); if (!res.ok) throw new Error(j.error || 'Request failed');
+      $('#fbOut').innerHTML = `<div class="card feedback"><p class="small muted">AI feedback (${esc(j.provider)}) · transcript only · pronunciation not assessed</p>${renderMd(j.feedback)}</div>`;
+      if (r) { r.transcript = t; r.feedback = { text: j.feedback, source: 'ai', at: new Date().toISOString() }; await DB.put(r); toast('Feedback saved to recording'); }
+    } catch (e) { $('#fbOut').innerHTML = `<div class="alert err"><b>AI feedback failed:</b> ${esc(e.message)}<br>You can use manual mode instead.</div>`; }
+    b.disabled = false; b.textContent = 'Get feedback';
+  };
+};
+
+/* ============ Progress ============ */
+function lineChart(vals, labels, max = 5) {
+  const W = 320, H = 150, P = 28, n = vals.length;
+  const x = i => P + (n === 1 ? 0 : i * (W - P - 10) / (n - 1)), y = v => H - P - (v / max) * (H - P - 12);
+  const grid = [1, 2, 3, 4, 5].map(v => `<line x1="${P}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="6" y="${y(v) + 4}" font-size="10" fill="var(--muted)">${v}</text>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average self-rating per session: ${vals.map(v => v.toFixed(1)).join(', ')}">${grid}<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${vals.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--accent)"><title>${esc(labels[i])}: ${v.toFixed(1)}</title></circle>`).join('')}</svg>`;
+}
+function badges(st) {
+  return [
+    ['🎤', 'First words', 'Save your first recording', st.recs.length >= 1],
+    ['🔥', '3-day streak', 'Practise 3 days in a row', st.longest >= 3],
+    ['🏅', '7-day streak', 'Practise 7 days in a row', st.longest >= 7],
+    ['📘', 'Week one', 'Complete Days 1–7', [1, 2, 3, 4, 5, 6, 7].every(d => st.done.has(d))],
+    ['⏱', '30 minutes', 'Speak for 30 minutes in total', st.minutes >= 30],
+    ['🔁', 'Second try', 'Record the same daily topic twice', Object.values(st.recs.filter(r => r.kind === 'day').reduce((a, r) => (a[r.day] = (a[r.day] || 0) + 1, a), {})).some(n => n >= 2)],
+    ['🎖', 'Interview ready', 'Do 5 SSB practice answers', st.recs.filter(r => r.kind === 'ssb').length >= 5],
+    ['🏆', '30 days', 'Complete all 30 days', st.done.size >= DAYS]
+  ];
+}
+routes.progress = async () => {
+  const st = await stats();
+  const ev = st.evaluated;
+  const weeks = {};
+  for (const r of st.recs) { const d = new Date(r.date); const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = dateKey(mon); (weeks[k] = weeks[k] || { n: 0, sec: 0, scores: [], days: new Set() }); weeks[k].n++; weeks[k].sec += r.duration; weeks[k].days.add(r.dateKey); if (r.eval) weeks[k].scores.push(avg(CATS.map(c => r.eval.ratings[c]))); }
+  const wk = Object.entries(weeks).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 8);
+  const half = Math.floor(ev.length / 2);
+  const catCmp = ev.length >= 4 ? CATS.map(c => [c, avg(ev.slice(0, half).map(r => r.eval.ratings[c])), avg(ev.slice(half).map(r => r.eval.ratings[c]))]) : null;
+  const catAvg = ev.length ? CATS.map(c => [c, avg(ev.map(r => r.eval.ratings[c]))]).sort((a, b) => a[1] - b[1]) : [];
+  const weakest = catAvg[0];
+  const weakTopics = ev.filter(r => r.kind === 'day').map(r => [r.day, avg(CATS.map(c => r.eval.ratings[c]))]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  main.innerHTML = `<h2>Progress</h2>
+  ${!st.recs.length ? '<div class="alert info">No data yet. Your progress appears here after your first saved recording. Nothing here is estimated.</div>' : ''}
+  <div class="grid2">
+    <div class="stat"><b>${st.done.size}/${DAYS}</b><span>days completed (${Math.round(st.done.size / DAYS * 100)}%)</span></div>
+    <div class="stat"><b>${st.current}</b><span>current streak</span></div>
+    <div class="stat"><b>${st.longest}</b><span>longest streak</span></div>
+    <div class="stat"><b>${st.recs.length}</b><span>recordings</span></div>
+    <div class="stat"><b>${st.minutes.toFixed(1)}</b><span>minutes spoken</span></div>
+    <div class="stat"><b>${st.avgScore ? st.avgScore.toFixed(1) : '–'}</b><span>avg self-rating /5</span></div>
+  </div>
+  ${ev.length >= 2 ? `<div class="card"><h3>Self-rating over time</h3>${lineChart(ev.slice(-20).map(r => avg(CATS.map(c => r.eval.ratings[c]))), ev.slice(-20).map(r => r.title))}<p class="muted small">Average of your 7 ratings, last ${Math.min(20, ev.length)} rated sessions.</p></div>` : ev.length ? '<p class="muted small">Rate at least 2 recordings to see a trend chart.</p>' : ''}
+  ${catCmp ? `<div class="card"><h3>Earlier vs recent</h3><p class="muted small">First ${half} rated sessions compared with the last ${ev.length - half}.</p>${catCmp.map(([c, a, b]) => `<div style="margin:8px 0"><div class="row small" style="justify-content:space-between"><span>${c}</span><span>${a.toFixed(1)} → <b>${b.toFixed(1)}</b> ${b > a ? '▲' : b < a ? '▼' : '='}</span></div><div class="progressbar"><i style="width:${b / 5 * 100}%"></i></div></div>`).join('')}</div>` : ''}
+  ${weakest ? `<div class="card"><h3>Focus area</h3><p>Your lowest-rated skill is <b>${weakest[0]}</b> (${weakest[1].toFixed(1)}/5).</p>${weakTopics.length ? `<p class="small">Repeat your weakest topics:</p><div class="row">${weakTopics.map(([d]) => `<a class="btn" href="#/day/${d}">Day ${d}</a>`).join('')}</div>` : ''}</div>` : ''}
+  ${wk.length ? `<div class="card"><h3>Weekly summary</h3>${wk.map(([k, w]) => `<div class="item" style="display:block"><b>Week of ${niceDate(k)}</b><br><span class="small muted">${w.days.size} day(s) practised · ${w.n} recording(s) · ${(w.sec / 60).toFixed(1)} min${w.scores.length ? ' · avg ' + avg(w.scores).toFixed(1) + '/5' : ''}</span></div>`).join('')}</div>` : ''}
+  <div class="card"><h3>Topics</h3><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${Array.from({ length: DAYS }, (_, i) => `<a href="#/day/${i + 1}" class="daynum ${st.done.has(i + 1) ? 'done' : ''}" style="text-decoration:none;color:inherit" aria-label="Day ${i + 1} ${st.done.has(i + 1) ? 'completed' : 'pending'}">${i + 1}</a>`).join('')}</div><p class="muted small">Teal = completed (recorded and rated). Tap any day to practise it.</p></div>
+  <div class="card"><h3>Badges</h3>${badges(st).map(([i, n, d, ok]) => `<div class="badge ${ok ? '' : 'locked'}"><span style="font-size:1.5rem">${i}</span><span><b>${n}</b>${ok ? ' ✓' : ''}<br><span class="small muted">${d}</span></span></div>`).join('')}</div>
+  <a class="btn block" href="#/certificate">${st.done.size >= DAYS ? 'View your certificate' : '30-day certificate (locked)'}</a>`;
+};
+routes.certificate = async () => {
+  const st = await stats();
+  if (st.done.size < DAYS) { main.innerHTML = `<div class="alert info">The certificate unlocks when all ${DAYS} days are recorded and rated. You have completed ${st.done.size}.</div><a class="btn" href="#/progress">Back</a>`; return; }
+  const ev = st.evaluated, f = ev.slice(0, 3), l = ev.slice(-3);
+  main.innerHTML = `<div class="cert"><p class="kicker">SPEAKUP 90</p><h2>Stage 1 & 2 Completed</h2><p>Days 1–${DAYS} of daily English speaking practice</p>
+  <p><b>${st.recs.length}</b> recordings · <b>${st.minutes.toFixed(0)}</b> minutes spoken · longest streak <b>${st.longest}</b> days</p>
+  <p class="small muted">Average self-rating: first 3 sessions ${avg(f.map(r => avg(CATS.map(c => r.eval.ratings[c])))).toFixed(1)} → last 3 sessions ${avg(l.map(r => avg(CATS.map(c => r.eval.ratings[c])))).toFixed(1)}</p>
+  <p class="small muted">Completed ${niceDate(new Date().toISOString())}</p></div>
+  <div class="card"><h3>Final assessment</h3><p>Listen to your Day 1 and Day 30 recordings back to back in <a href="#/recordings">My recordings</a>. Then record Day 30 again and get coach feedback to set your goals for the next stage.</p></div>`;
+};
+
+/* ============ Settings ============ */
+routes.settings = async () => {
+  const ai = await getAI();
+  let est = '';
+  try { if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); est = `${(e.usage / 1048576).toFixed(1)} MB used of about ${(e.quota / 1048576).toFixed(0)} MB available`; } } catch (e) { }
+  const persisted = navigator.storage?.persisted ? await navigator.storage.persisted().catch(() => false) : false;
+  main.innerHTML = `<h2>Settings</h2>
+  <div class="card"><h3>Practice</h3>
+  <label for="sTheme">Theme</label><select id="sTheme"><option value="dark">Dark</option><option value="light">Light</option></select>
+  <label for="sMin">Daily practice time</label><select id="sMin">${[10, 15, 20, 30, 45].map(n => `<option value="${n}">${n} minutes</option>`).join('')}</select>
+  <label for="sDiff">Speaking length</label><select id="sDiff"><option value="easier">Shorter</option><option value="normal">Recommended</option><option value="harder">Longer</option></select>
+  <label for="sTM">Target duration</label><select id="sTM"><option value="auto">Automatic (grows with each stage)</option><option value="fixed">Fixed</option></select>
+  <div id="fixedWrap"><label for="sTS">Fixed target</label><select id="sTS">${[60, 90, 120, 180, 240, 300].map(n => `<option value="${n}">${fmt(n)} min</option>`).join('')}</select></div>
+  <label for="sPrep">Preparation time</label><select id="sPrep">${[30, 60, 90, 120].map(n => `<option value="${n}">${n} seconds</option>`).join('')}</select>
+  <label class="check"><input type="checkbox" id="sUsePrep"> Show preparation timer before recording</label>
+  <label class="check"><input type="checkbox" id="sAuto"> Go straight to self-evaluation after saving</label></div>
+  <div class="card"><h3>Daily reminder</h3>
+  <p class="muted small">Honest note: a web app cannot wake your phone at an exact time without a push server. SPEAKUP shows a reminder notification when you open Chrome or the app after your chosen time and have not practised yet, plus a banner on Home. For a guaranteed alarm, also set one in your phone's Clock app.</p>
+  <label class="check"><input type="checkbox" id="sRem"> Enable reminder</label>
+  <label for="sRemT">Reminder time</label><input type="time" id="sRemT">
+  <p class="small" id="notifState"></p></div>
+  <div class="card"><h3>AI coach</h3><p class="small">${ai.aiEnabled ? `✅ Connected to ${esc(ai.provider)} through the secure server.` : '⚪ Not connected. Manual mode is available in Coach. To connect, the owner adds an API key as a secret on the server (see README).'}</p></div>
+  <div class="card"><h3>Your data</h3><p class="small muted">${est || 'Storage information unavailable.'}${persisted ? ' · Protected from automatic clean-up ✓' : ''}</p>
+  <label class="check"><input type="checkbox" id="bkAudio" checked> Include audio in backup (bigger file)</label>
+  <div class="row" style="margin-top:8px"><button class="btn" id="exp">Backup (export)</button><button class="btn" id="impBtn">Restore</button></div>
+  <input type="file" id="imp" accept="application/json,.json" hidden>
+  <button class="btn danger block" id="wipe" style="margin-top:10px">Delete all data</button></div>
+  <div class="card"><h3>Privacy</h3><ul class="clean small">
+  <li><b>Stays on this device:</b> recordings, ratings, reflections, transcripts, notes and settings (stored in Chrome's IndexedDB and local storage).</li>
+  <li><b>Never collected:</b> your name, phone number, email or location. There are no accounts or trackers.</li>
+  <li><b>Sent only if you choose:</b> AI feedback sends transcript <i>text</i> to the AI provider through this app's server, only after you tick the consent box. Audio is never uploaded by this app.</li>
+  <li><b>Dictation:</b> Chrome's speech-to-text sends your voice to Google. It is optional and needs a consent tick.</li>
+  <li><b>Manual mode:</b> you copy the prompt yourself; what happens next is governed by the AI app you paste it into.</li>
+  <li><b>Warning:</b> clearing Chrome's site data or uninstalling deletes your data. Make backups.</li></ul></div>
+  <div class="card"><h3>Help</h3><div class="row"><button class="btn" id="tour">Show quick tour again</button><button class="btn" id="intro">Replay welcome</button></div></div>
+  <p class="muted small" style="text-align:center">SPEAKUP 90 · v1.0 · Days 1–${DAYS}</p>`;
+  const bind = (id, key, num, after) => { const el = $('#' + id); if (el.type === 'checkbox') { el.checked = S[key]; el.onchange = () => { S[key] = el.checked; saveSettings(); after && after(); }; } else { el.value = S[key]; el.onchange = () => { S[key] = num ? +el.value : el.value; saveSettings(); after && after(); }; } };
+  const fixedVis = () => $('#fixedWrap').hidden = S.targetMode !== 'fixed';
+  bind('sTheme', 'theme', 0, applyTheme); bind('sMin', 'dailyMinutes', 1); bind('sDiff', 'difficulty'); bind('sTM', 'targetMode', 0, fixedVis); bind('sTS', 'targetSec', 1); bind('sPrep', 'prepSec', 1); bind('sUsePrep', 'usePrep'); bind('sAuto', 'autoEvaluate'); bind('sRemT', 'reminderTime');
+  fixedVis();
+  const ns = () => $('#notifState').textContent = !('Notification' in window) ? 'Notifications are not supported here; the Home banner will still remind you.' : Notification.permission === 'granted' ? 'Notifications allowed ✓' : Notification.permission === 'denied' ? 'Notifications are blocked. Allow them in Chrome site settings, or rely on the Home banner.' : 'Notification permission not asked yet.';
+  ns();
+  bind('sRem', 'reminderOn', 0, async () => { if (S.reminderOn && 'Notification' in window && Notification.permission === 'default') await Notification.requestPermission(); ns(); });
+  $('#exp').onclick = exportData; $('#impBtn').onclick = () => $('#imp').click(); $('#imp').onchange = e => e.target.files[0] && importData(e.target.files[0]);
+  $('#wipe').onclick = async () => {
+    if (!await confirmBox('<b>Delete ALL recordings, ratings, progress and settings?</b><br>This cannot be undone. Consider making a backup first.', 'Delete everything', true)) return;
+    const typed = await modal('<p>Type <b>DELETE</b> to confirm.</p><input type="text" id="delTxt" autocomplete="off">', [{ label: 'Cancel', value: null }, { label: 'Confirm', value: 'go', cls: 'danger' }]);
+    if (typed !== 'go') return;
+    // the input lives in the closed dialog; read it now
+    if (($('#delTxt')?.value || '').trim() !== 'DELETE') return toast('Not deleted: text did not match');
+    await DB.clear(); try { localStorage.removeItem('su_settings'); } catch (e) { }
+    S = { ...DEFAULTS }; applyTheme(); toast('All data deleted'); location.hash = '#/home'; router();
+  };
+  $('#tour').onclick = () => { S.walkthroughDone = false; saveSettings(); location.hash = '#/home'; };
+  $('#intro').onclick = () => { S.onboarded = false; saveSettings(); router(); };
+};
+const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+async function exportData() {
+  try {
+    toast('Preparing backup…');
+    const recs = await DB.all(); const audio = [];
+    if ($('#bkAudio').checked) for (const r of recs) { const a = await DB.audio(r.id); if (a) audio.push({ id: r.id, type: a.blob.type, data: await b64(a.blob) }); }
+    const blob = new Blob([JSON.stringify({ app: 'speakup90', version: 1, exportedAt: new Date().toISOString(), settings: S, recs, audio })], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `speakup-backup-${dateKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast('Backup downloaded. Find it in your Downloads folder.');
+  } catch (e) { toast('Backup failed: ' + e.message); }
+}
+async function importData(file) {
+  try {
+    const j = JSON.parse(await file.text());
+    if (j.app !== 'speakup90' || !Array.isArray(j.recs)) throw new Error('This is not a SPEAKUP backup file.');
+    if (!await confirmBox(`Restore ${j.recs.length} recording(s) from ${niceDate(j.exportedAt)}? Existing items with the same ID will be replaced; others are kept.`, 'Restore')) return;
+    for (const a of j.audio || []) { const bin = Uint8Array.from(atob(a.data), c => c.charCodeAt(0)); await DB.putAudio(a.id, new Blob([bin], { type: a.type })); }
+    for (const r of j.recs) if (r && r.id && r.date) await DB.put(r);
+    S = { ...DEFAULTS, ...j.settings, onboarded: true }; saveSettings(); applyTheme();
+    toast('Restore complete ✓'); router();
+  } catch (e) { modal(`<div class="alert err">Restore failed: ${esc(e.message)}</div>`, [{ label: 'OK', value: 1 }]); }
+}
+
+/* ============ Reminder, offline, service worker ============ */
+async function checkReminder() {
+  if (!S.reminderOn || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const now = new Date(); if (now.toTimeString().slice(0, 5) < S.reminderTime || S.lastNotified === dateKey()) return;
+  try { const st = await stats(); if (st.practisedToday) return;
+    const reg = await navigator.serviceWorker?.getRegistration();
+    const body = `Time for your ${S.dailyMinutes}-minute speaking practice. Day ${st.nextDay || ''} is waiting.`;
+    if (reg) reg.showNotification('SPEAKUP 90', { body, icon: 'icon-192.png', tag: 'daily' }); else new Notification('SPEAKUP 90', { body });
+    S.lastNotified = dateKey(); saveSettings(); } catch (e) { }
+}
+const net = () => $('#offlineBar').hidden = navigator.onLine;
+addEventListener('online', () => { net(); aiStatus = null; }); addEventListener('offline', net); net();
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && checkReminder());
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW failed', e)));
+db().catch(e => { main.innerHTML = `<div class="alert err"><b>Storage is not available.</b> ${esc(e.message)} Recordings cannot be saved. If you are in Incognito mode, open the app in a normal Chrome tab.</div>`; });
+router(); checkReminder();
+</script>
+</body>
+</html>
